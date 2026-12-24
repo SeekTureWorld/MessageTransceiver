@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>820</height>
+   </rect>
+  </property>
+  <property name="font">
+   <font>
+    <pointsize>10</pointsize>
+   </font>
+  </property>
+  <property name="windowTitle">
+   <string>报文收发器</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout_central">
+    <property name="spacing">
+     <number>6</number>
+    </property>
+    <property name="leftMargin">
+     <number>8</number>
+    </property>
+    <property name="topMargin">
+     <number>8</number>
+    </property>
+    <property name="rightMargin">
+     <number>8</number>
+    </property>
+    <property name="bottomMargin">
+     <number>8</number>
+    </property>
+    <item>
+     <widget class="QSplitter" name="splitter_main">
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
+      </property>
+      <widget class="QWidget" name="page_left">
+       <property name="minimumWidth">
+        <number>340</number>
+       </property>
+       <layout class="QVBoxLayout" name="vl_left">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QSplitter" name="splitter_left_v">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <widget class="QGroupBox" name="groupBox_send">
+          <property name="title">
+           <string>发送数据</string>
+          </property>
+          <layout class="QVBoxLayout" name="vl_send">
+           <property name="spacing">
+            <number>6</number>
+           </property>
+           <item>
+            <widget class="QPlainTextEdit" name="plainTextEdit_sendData">
+             <property name="minimumHeight">
+              <number>40</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="hl_sendOpts">
+             <property name="spacing">
+              <number>6</number>
+             </property>
+             <item>
+              <widget class="QCheckBox" name="checkBox_hexSend">
+               <property name="text">
+                <string>16进制</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="checkBox_autoSend">
+               <property name="text">
+                <string>自动</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="lineEdit_autoSendDelay">
+               <property name="maximumWidth">
+                <number>60</number>
+               </property>
+               <property name="text">
+                <string>1000</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_ms">
+               <property name="text">
+                <string>ms</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="checkBox_clearAftersend">
+               <property name="text">
+                <string>发送后清空</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="sp_sendOpts">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="pushButton_sendData">
+               <property name="minimumWidth">
+                <number>70</number>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>11</pointsize>
+                 <bold>true</bold>
+                </font>
+               </property>
+               <property name="text">
+                <string>发送</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="pushButton_sendDataClear">
+               <property name="minimumWidth">
+                <number>70</number>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>11</pointsize>
+                 <bold>true</bold>
+                </font>
+               </property>
+               <property name="text">
+                <string>清空</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+          <widget class="QGroupBox" name="groupBox_sendLog">
+          <property name="title">
+           <string/>
+          </property>
+          <layout class="QVBoxLayout" name="vl_sendLog">
+           <property name="spacing">
+            <number>6</number>
+           </property>
+           <item>
+            <layout class="QHBoxLayout" name="hl_sendLogHdr">
+             <property name="spacing">
+              <number>6</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="label_sendLogTitle">
+               <property name="font">
+                <font>
+                 <pointsize>11</pointsize>
+                 <bold>true</bold>
+                </font>
+               </property>
+               <property name="text">
+                <string>发送记录</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="sp_sendLogHdr">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="pushButton_sendDataViewerClear">
+               <property name="minimumWidth">
+                <number>80</number>
+               </property>
+               <property name="text">
+                <string>清空记录</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QPlainTextEdit" name="plainTextEdit_sendDataViewer">
+             <property name="readOnly">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+          <widget class="QGroupBox" name="groupBox_recv">
+          <property name="title">
+           <string/>
+          </property>
+          <layout class="QVBoxLayout" name="vl_recv">
+           <property name="spacing">
+            <number>6</number>
+           </property>
+           <item>
+            <layout class="QHBoxLayout" name="hl_recvHdr">
+             <property name="spacing">
+              <number>6</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="label_recvTitle">
+               <property name="font">
+                <font>
+                 <pointsize>11</pointsize>
+                 <bold>true</bold>
+                </font>
+               </property>
+               <property name="text">
+                <string>接收数据</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="checkBox_hexReceive">
+               <property name="text">
+                <string>16进制显示</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="sp_recvHdr">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="pushButton_receiveDataViewerClear">
+               <property name="minimumWidth">
+                <number>80</number>
+               </property>
+               <property name="text">
+                <string>清空接收</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QPlainTextEdit" name="plainTextEdit_receiveDataViewer">
+             <property name="readOnly">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_mid">
+       <property name="minimumWidth">
+        <number>380</number>
+       </property>
+       <layout class="QVBoxLayout" name="vl_mid">
+        <property name="spacing">
+         <number>6</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="label_sendTable">
+          <property name="font">
+           <font>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>发送表格</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tableWidget_sendData">
+          <property name="selectionMode">
+           <enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+          </property>
+          <column>
+           <property name="text">
+            <string>字节号</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>数值</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>进制</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>备注</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="hl_sendBtns">
+          <property name="spacing">
+            <number>6</number>
+           </property>
+          <item>
+           <widget class="QPushButton" name="pushButton_formSendAddRow">
+            <property name="text">
+             <string>新增</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_formSendDeleteRow">
+            <property name="text">
+             <string>删除</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_formSendClearData">
+            <property name="text">
+             <string>清除</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_formMakeSendData">
+            <property name="text">
+             <string>生成</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_formSendSaveTemplate">
+            <property name="text">
+             <string>保存</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_formSendLoadTemplate">
+            <property name="text">
+             <string>载入</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="sp_sendBtns">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_right">
+       <property name="minimumWidth">
+        <number>380</number>
+       </property>
+       <layout class="QVBoxLayout" name="vl_right">
+        <property name="spacing">
+         <number>6</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="hl_recvTblHdr">
+          <property name="spacing">
+           <number>6</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="label_recvTable">
+            <property name="font">
+             <font>
+              <pointsize>11</pointsize>
+              <bold>true</bold>
+             </font>
+            </property>
+            <property name="text">
+             <string>接收表格</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="sp_recvTblHdr">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>10</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="checkBox_recvFilter">
+            <property name="text">
+             <string>标志位筛选</string>
+            </property>
+            <property name="toolTip">
+             <string>勾选后冻结当前帧，勾选标志行后点"应用筛选"开始过滤</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_recvFilterApply">
+            <property name="enabled">
+             <bool>false</bool>
+            </property>
+            <property name="text">
+             <string>应用筛选</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tableWidget_receiveData">
+          <column>
+           <property name="text">
+            <string>字节号</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>数值</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>进制</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>备注</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>标志</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="hl_recvBtns">
+          <property name="spacing">
+            <number>6</number>
+           </property>
+          <item>
+           <widget class="QPushButton" name="pushButton_formRecvAddRow">
+            <property name="text">
+             <string>新增</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_formRecvDeleteRow">
+            <property name="text">
+             <string>删除</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_formRecvClearData">
+            <property name="text">
+             <string>清除</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_formRecvSaveTemplate">
+            <property name="text">
+             <string>保存</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_formRecvLoadTemplate">
+            <property name="text">
+             <string>载入</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="sp_recvBtns">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1394</width>
+     <height>33</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menu">
+    <property name="title">
+     <string>连接方式</string>
+    </property>
+    <addaction name="action_serialSet"/>
+    <addaction name="separator"/>
+    <addaction name="action_TCPSet"/>
+    <addaction name="separator"/>
+    <addaction name="action_UDPSet"/>
+    <addaction name="separator"/>
+    <addaction name="action_SaveDate"/>
+   </widget>
+   <addaction name="menu"/>
+  </widget>
+  <widget class="QStatusBar" name="statusBar"/>
+  <action name="action_serialSet">
+   <property name="text">
+    <string>串口配置</string>
+   </property>
+  </action>
+  <action name="action_TCPSet">
+   <property name="text">
+    <string>TCP配置</string>
+   </property>
+  </action>
+  <action name="action_UDPSet">
+   <property name="text">
+    <string>UDP配置</string>
+   </property>
+  </action>
+  <action name="action_SaveDate">
+   <property name="text">
+    <string>数据记录</string>
+   </property>
+  </action>
+ </widget>
+ <resources>
+  <include location="../../resource/resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>
